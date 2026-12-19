@@ -36,9 +36,13 @@ public sealed class PixelFont
         EmHeight = choice.EmHeight;
         for (int c = 0; c < BoxChars.Length; c++)
             _codes[BoxChars[c]] = (byte)(128 + c);
+        // After the box characters: two characters in one cell would leave only the glyph drawn last.
         for (int c = 0; c < ExtraChars.Length; c++)
-            _codes[ExtraChars[c]] = (byte)(144 + c);
+            _codes[ExtraChars[c]] = (byte)(128 + BoxChars.Length + c);
     }
+
+    /// <summary>The characters beyond ASCII that the font can draw.</summary>
+    public IEnumerable<char> ExtendedCharacters => _codes.Keys;
 
     /// <summary>Font cell index for a character; unknown characters render blank.</summary>
     public byte CodeOf(char ch)

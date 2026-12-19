@@ -92,6 +92,7 @@ internal static class Program
             // A first-ever session, and a silent one: nobody is at the machine.
             File.Delete(Path.Combine(data, LeagueTable.FileName));
             File.WriteAllText(Path.Combine(data, GameSettings.FileName), "UseSound = NO" + Environment.NewLine);
+            CheckFont(_screen.Font);
 
             _view = new ScreenView(_screen);
             _host = new WindowGameHost();
@@ -227,6 +228,28 @@ internal static class Program
             {
                 Press(new QbKey(ch));
                 await Task.Delay(TimeSpan.FromMilliseconds(KeyPauseMilliseconds));
+            }
+        }
+
+        /// <summary>
+        /// Every character beyond ASCII needs a font cell of its own. "²" and "♦" once shared one,
+        /// and the game's "m/s²" came out as "m/s♦".
+        /// </summary>
+        private void CheckFont(PixelFont font)
+        {
+            var byCell = new Dictionary<byte, char>();
+            foreach (char ch in font.ExtendedCharacters)
+            {
+                byte cell = font.CodeOf(ch);
+                if (byCell.TryGetValue(cell, out char other))
+                {
+                    Failed = true;
+                    Console.WriteLine($"  font: U+{(int)other:X4} and U+{(int)ch:X4} share cell {cell}");
+                }
+                else
+                {
+                    byCell[cell] = ch;
+                }
             }
         }
 
