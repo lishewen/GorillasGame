@@ -1,0 +1,47 @@
+# The first-ever session in real time through the window layer: title, instructions, two
+# players created and chosen, the intro, then two aimed throws. K and A wait for the game to
+# ask before typing, so no step depends on a clock; W only spaces the frames out.
+
+S:01_title.png
+K:Enter
+W:0.5
+S:02_instructions.png
+K:Enter
+W:0.5
+S:03_setup_create.png
+K:PLAYER ONE
+W:0.2
+S:04_setup_typed.png
+K:Enter
+W:0.5
+S:05_setup_second.png
+K:PLAYER TWO
+K:Enter
+W:0.5
+S:06_setup_menu.png
+K:Enter
+W:0.4
+K:Enter
+W:0.4
+S:07_setup_chosen.png
+K:Enter
+W:0.4
+S:08_setup_gravity.png
+K:Enter
+W:0.5
+S:09_intro_card.png
+P
+W:0.3
+S:10_battle_prompt.png
+
+A
+W:0.9
+S:turn@@_flight.png
+W:2.5
+S:turn@@_after.png
+
+A
+W:0.9
+S:turn@@_flight.png
+W:2.5
+S:turn@@_after.png

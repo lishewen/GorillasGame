@@ -1,0 +1,5 @@
+# A damaged Gorillas.lge: the program says so and ends. Run with --keep on a folder whose
+# data\Gorillas.lge has been overwritten with anything that is not a league table.
+
+S:01_corrupt_league.png
+K:Enter

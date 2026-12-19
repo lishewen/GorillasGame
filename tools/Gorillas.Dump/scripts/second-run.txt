@@ -1,0 +1,117 @@
+# A later session: the league table left by an earlier one is in play, so the setup screen
+# lists the players and the menu asks whether to watch the intro. The settings have the old
+# explosions and sliding text switched on (--set UseOldExplosions=YES --set UseSlidingText=YES).
+# Run with --keep after first-run.txt on the same output folder.
+
+S:01_title.png
+K:Enter
+
+S:02_instructions.png
+K:Enter
+
+# The player list: a cursor bar on the first free player
+S:03_setup_list.png
+K:Right
+S:04_cursor_moved.png
+
+# A third player, renamed, the renaming undone, then deleted
+K:N
+S:05_create_prompt.png
+K:KING KONG
+S:06_create_typed.png
+K:Enter
+S:07_created.png
+
+K:R
+S:08_rename_prompt.png
+K: JR
+K:Enter
+S:09_renamed.png
+
+K:R
+K:Esc
+S:10_rename_undone.png
+
+K:Del
+S:11_delete_prompt.png
+K:N
+S:12_delete_cancelled.png
+
+K:Del
+K:y
+S:13_deleted.png
+
+# Choose the two players
+K:Left
+S:14_cursor_back.png
+K:Enter
+S:15_second_slot.png
+K:Enter
+
+# Rounds: clear the default and type six
+S:16_rounds.png
+K:Del
+K:6
+S:17_rounds_typed.png
+K:Enter
+
+# Tab on the gravity goes back to the player list; Enter all the way from there
+S:18_gravity.png
+K:Tab
+S:19_back_to_first.png
+K:Enter
+K:Enter
+K:Enter
+K:Enter
+
+# The menu, then straight into battle without the intro
+S:20_menu.png
+K:P
+S:21_battle.png
+
+# Tab on the velocity goes back to the angle; Esc on the velocity asks about aborting
+K:45
+K:Enter
+S:22_velocity.png
+K:60
+K:Tab
+S:23_back_to_angle.png
+K:Enter
+S:24_velocity_again.png
+K:Esc
+S:25_abort_prompt.png
+K:n
+S:26_abort_dismissed.png
+K:60
+K:Enter
+
+T:6
+S:turn@@_flight.png
+T:999
+S:turn@@_impact.png
+D:1
+S:turn@@_explosion.png
+D:1
+S:turn@@_after.png
+
+A
+T:6
+S:turn@@_flight.png
+T:999
+S:turn@@_impact.png
+D:1
+S:turn@@_explosion.png
+D:1
+S:turn@@_after.png
+
+# Give up: an empty angle brings the question back, and Y ends the match
+K:Esc
+S:turn@@_abort_prompt.png
+K:y
+
+S:27_stats_aborted.png
+K:Enter
+S:28_now_what.png
+K:n
+S:29_extro.png
+K:x

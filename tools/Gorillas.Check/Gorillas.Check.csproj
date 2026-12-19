@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Gorillas.Check</RootNamespace>
+    <AssemblyName>Gorillas.Check</AssemblyName>
+    <Description>Development tool: plays the game through the real window layer with no window on screen.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gorillas.Core\Gorillas.Core.csproj" />
+    <ProjectReference Include="..\..\src\Gorillas\Gorillas.csproj" />
+  </ItemGroup>
+
+</Project>

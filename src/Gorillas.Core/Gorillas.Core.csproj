@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Gorillas.Core</RootNamespace>
+    <AssemblyName>Gorillas.Core</AssemblyName>
+    <Description>Game core for the QBasic GORILLAS rewrite: EGA screen emulation, sound and game logic.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The development tools (Gorillas.Dump) reuse the game's drawing code for the application icon. -->
+    <InternalsVisibleTo Include="Gorillas.Dump" />
+  </ItemGroup>
+
+</Project>

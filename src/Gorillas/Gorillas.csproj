@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Gorillas</RootNamespace>
+    <AssemblyName>Gorillas</AssemblyName>
+    <Description>QBasic GORILLAS for Windows: a faithful rewrite of the classic game of exploding bananas.</Description>
+    <ApplicationIcon>gorillas.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The development tool Gorillas.Check drives sessions through the real window layer. -->
+    <InternalsVisibleTo Include="Gorillas.Check" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gorillas.Core\Gorillas.Core.csproj" />
+  </ItemGroup>
+
+</Project>

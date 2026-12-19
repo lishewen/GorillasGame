@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+out/
+.DS_Store
+
+# 原版 QBasic 源码不随仓库分发，版权归原权利人
+Gorillas.bas
