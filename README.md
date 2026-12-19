@@ -1,12 +1,16 @@
 # Gorillas
 
+[English](README.en.md) | 简体中文
+
 QBasic 经典游戏 **GORILLAS 2.2 Deluxe Edition**（IBM/Microsoft 1990，Daniel Beardsmore 1997–2007 扩充，[原版与源码见作者页面](https://telcontar.net/Misc/Gorillas/)）的 Windows 重写：**.NET 11 + C# + WPF**，不依赖任何第三方库。
 
 两只猩猩站在楼顶，按角度和力度投出会爆炸的香蕉，考虑风向、重力和楼房——先把对手炸掉的一方赢。
 
 ## 运行
 
-需要 Windows 和 .NET 11 SDK。
+只想玩的话，到 [Releases](https://github.com/lishewen/GorillasGame/releases) 下载最新的压缩包，解压后运行 `Gorillas.exe`，需要 [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0)。
+
+从源码运行需要 Windows 和 .NET 11 SDK。
 
 ```
 dotnet run --project src/Gorillas
